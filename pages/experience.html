@@ -1,0 +1,670 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="author" content="Syarima Dewi binti Masduki">
+<title>My Experience | Dewi's Little World</title>
+
+<style>
+/* ===== DEWI'S LITTLE WORLD - CSS ===== */
+* {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+/* polka-dot background */
+body {
+  margin: 0;
+  font-family: 'Trebuchet MS', Arial, sans-serif;
+  line-height: 1.7;
+  color: #2b1b17;
+  background: #fff4e0 radial-gradient(rgba(230,57,70,.28) 18%, transparent 20%) 0 0 / 34px 34px;
+}
+
+a {
+  color: #e63946;
+  font-weight: 600;
+}
+
+/* candy-stripe header */
+header {
+  text-align: center;
+  padding: 34px 14px;
+  border-bottom: 4px solid #2b1b17;
+  background: repeating-linear-gradient(90deg, #e63946 0 30px, #fff4e0 30px 60px);
+}
+
+header h1 {
+  display: inline-block;
+  margin: 0;
+  padding: 8px 24px;
+  font-size: 2.4rem;
+  background: #ffd966;
+  border: 3px solid #2b1b17;
+  border-radius: 50px;
+  box-shadow: 5px 5px 0 #2b1b17;
+  transform: rotate(-2deg);
+}
+
+.tag {
+  display: inline-block;
+  margin-top: 14px;
+  padding: 2px 16px;
+  background: #fff;
+  border: 2px solid #2b1b17;
+  border-radius: 20px;
+  font-weight: 600;
+}
+
+/* navigation */
+nav {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 10px;
+  padding: 14px;
+  background: #2b1b17;
+}
+
+nav a {
+  padding: 6px 16px;
+  border-radius: 30px;
+  background: #fff4e0;
+  color: #2b1b17;
+  text-decoration: none;
+  font-size: 0.9rem;
+}
+
+nav a:hover,
+nav a.on {
+  background: #e63946;
+  color: #fff;
+}
+
+/* moving text */
+.ticker {
+  background: #ffd966;
+  border-top: 3px solid #2b1b17;
+  border-bottom: 3px solid #2b1b17;
+  overflow: hidden;
+  white-space: nowrap;
+  padding: 6px 0;
+  font-weight: 600;
+}
+
+.ticker span {
+  display: inline-block;
+  padding-left: 100%;
+  animation: tick 24s linear infinite;
+}
+
+@keyframes tick {
+  to {
+    transform: translateX(-100%);
+  }
+}
+
+main {
+  max-width: 1000px;
+  margin: auto;
+  padding: 6px 16px 40px;
+}
+
+/* sticker cards (with a little paw in the corner) */
+.card {
+  position: relative;
+  background: #fff;
+  border: 3px solid #2b1b17;
+  border-radius: 20px;
+  box-shadow: 7px 7px 0 #2b1b17;
+  padding: 22px;
+  margin: 26px 0;
+}
+
+.card::before {
+  content: "🐾";
+  position: absolute;
+  top: -20px;
+  right: 18px;
+  font-size: 2rem;
+  transform: rotate(20deg);
+}
+
+.card.sky {
+  background: #8ecae6;
+}
+
+.card.yel {
+  background: #ffd966;
+}
+
+h2 {
+  font-size: 1.9rem;
+  margin: 0 0 8px;
+}
+
+/* anchor links */
+ul.chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  padding: 0;
+  list-style: none;
+}
+
+ul.chips a {
+  display: block;
+  padding: 2px 14px;
+  border: 2px solid #2b1b17;
+  border-radius: 20px;
+  background: #ffd966;
+  text-decoration: none;
+  color: #2b1b17;
+}
+
+/* coloured words */
+.red {
+  color: #e63946;
+  font-weight: 600;
+}
+
+mark {
+  background: #ffd966;
+  padding: 0 4px;
+}
+
+/* lists: paw marker + numbered */
+ul.paw {
+  list-style: "\1F43E  ";
+}
+
+ol.steps {
+  list-style: decimal-leading-zero;
+}
+
+ol.steps li,
+ul.paw li {
+  margin-bottom: 8px;
+}
+
+ol.steps li::marker {
+  color: #e63946;
+  font-weight: bold;
+}
+
+/* walking paw prints */
+.paws {
+  text-align: center;
+  margin: 10px 0;
+}
+
+.paws span {
+  display: inline-block;
+  font-size: 1.6rem;
+  margin: 0 6px;
+  opacity: 0;
+  animation: walk 3s infinite;
+}
+
+.paws span:nth-child(even) {
+  margin-top: 16px;
+}
+
+.paws span:nth-child(2) { animation-delay: 0.4s; }
+.paws span:nth-child(3) { animation-delay: 0.8s; }
+.paws span:nth-child(4) { animation-delay: 1.2s; }
+.paws span:nth-child(5) { animation-delay: 1.6s; }
+.paws span:nth-child(6) { animation-delay: 2s; }
+
+@keyframes walk {
+  0% {
+    opacity: 0;
+    transform: scale(0.5);
+  }
+  30% {
+    opacity: 1;
+    transform: scale(1);
+  }
+  70% {
+    opacity: 1;
+  }
+  100% {
+    opacity: 0;
+  }
+}
+
+/* number boxes */
+.stats {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 14px;
+  margin: 16px 0;
+}
+
+.stat {
+  text-align: center;
+  padding: 10px;
+  background: #fff4e0;
+  border: 3px solid #2b1b17;
+  border-radius: 16px;
+  box-shadow: 4px 4px 0 #2b1b17;
+}
+
+.num {
+  font-size: 2.4rem;
+  font-weight: bold;
+  color: #e63946;
+}
+
+/* tables */
+.table-wrap {
+  border: 3px solid #2b1b17;
+  border-radius: 16px;
+  background: #fff;
+  overflow-x: auto;
+}
+
+table {
+  width: 100%;
+  border-collapse: collapse;
+}
+
+caption {
+  font-size: 1.3rem;
+  font-weight: bold;
+  padding: 10px;
+}
+
+th,
+td {
+  border: 2px solid #2b1b17;
+  padding: 10px;
+  text-align: left;
+  vertical-align: middle;
+}
+
+th {
+  background: #e63946;
+  color: #fff;
+}
+
+tbody tr:nth-child(even) td {
+  background: #fff4e0;
+}
+
+td.group {
+  background: #ffd966;
+  font-weight: bold;
+  text-align: center;
+}
+
+tfoot td {
+  background: #ffd966;
+  font-weight: bold;
+  text-align: center;
+}
+
+/* button */
+.btn {
+  display: inline-block;
+  padding: 8px 20px;
+  background: #e63946;
+  color: #fff;
+  border: 3px solid #2b1b17;
+  border-radius: 40px;
+  box-shadow: 4px 4px 0 #2b1b17;
+  font-size: 1rem;
+  font-weight: bold;
+  cursor: pointer;
+}
+
+.access {
+  text-align: center;
+  padding: 14px 10px 0;
+}
+
+footer {
+  background: #2b1b17;
+  color: #fff4e0;
+  text-align: center;
+  padding: 26px 14px;
+  border-top: 6px double #ffd966;
+  font-size: 0.9rem;
+}
+
+footer a {
+  color: #ffd966;
+}
+
+/* hidden "skip to content" link */
+.skip {
+  position: absolute;
+  left: -999px;
+}
+
+.skip:focus {
+  left: 8px;
+  top: 8px;
+  background: #fff;
+  padding: 6px;
+}
+
+/* TEXT-ONLY MODE (turned on by the button) */
+body.textonly {
+  background: #fff;
+  color: #000;
+  font-size: 1.15rem;
+}
+
+body.textonly header {
+  background: #fff;
+}
+
+body.textonly header h1,
+body.textonly .tag {
+  transform: none;
+  box-shadow: none;
+}
+
+body.textonly .ticker,
+body.textonly .paws {
+  display: none;
+}
+
+body.textonly .card,
+body.textonly .card.sky,
+body.textonly .card.yel {
+  background: #fff;
+  box-shadow: none;
+  border: 2px solid #000;
+}
+
+body.textonly .card::before {
+  display: none;
+}
+
+/* phone screens */
+@media (max-width: 600px) {
+  main {
+    padding: 6px 10px 30px;
+  }
+
+  .card {
+    padding: 16px;
+  }
+
+  header h1 {
+    font-size: 1.7rem;
+  }
+
+  .num {
+    font-size: 1.8rem;
+  }
+}
+</style>
+</head>
+
+<body id="top">
+<a class="skip" href="#main">Skip to content</a>
+
+<header>
+  <h1>🍒 Dewi's Little World</h1><br>
+  <span class="tag">My journey, my experiences, my story.</span>
+</header>
+
+<nav>
+  <a href="../index.html">Home</a>
+  <a href="biodata.html">Biodata</a>
+  <a href="education.html">Education</a>
+  <a href="experience.html" class="on">Experience</a>
+  <a href="skills.html">Skills</a>
+  <a href="achievements.html">Achievements</a>
+  <a href="favourites.html">Favourites</a>
+  <a href="hobby.html">Hobby</a>
+  <a href="family.html">Family</a>
+  <a href="gallery.html">Gallery</a>
+  <a href="contact.html">Contact</a>
+</nav>
+
+<div class="ticker"><span>✨ Welcome to my little corner of the internet ✨ stories, memories and dreams ✨</span></div>
+
+<!-- ACCESSIBILITY BUTTON: switches to a simple text-only look -->
+<div class="access">
+  <button class="btn" id="textBtn" type="button" onclick="toggleText()">♿ Text-only mode</button>
+</div>
+
+<main id="main">
+
+  <!-- MY EXPERIENCE -->
+  <section class="card">
+    <h2>My Experience 💼</h2>
+
+    <!-- ANCHOR LINKS: they jump to the sections on this page -->
+    <ul class="chips">
+      <li><a href="#info">Internship info</a></li>
+      <li><a href="#activities">What I did</a></li>
+      <li><a href="#tools">Tools I used</a></li>
+      <li><a href="#learned">What I learned</a></li>
+    </ul>
+
+    <p>
+      I worked as a <b class="red">Marketing Intern</b> at
+      <abbr title="Netherlands Maritime University College">NMUC</abbr> for
+      <u>8 weeks</u> (<i>July – September 2026</i>). It was a
+      <mark>real working environment</mark> and I learned so much!
+    </p>
+
+    <!-- NUMBERS THAT COUNT UP (JavaScript) -->
+    <div class="stats">
+      <div class="stat"><span class="num" id="numWeeks">0</span><br>weeks</div>
+      <div class="stat"><span class="num" id="numActivities">0</span><br>activities</div>
+      <div class="stat"><span class="num" id="numLessons">0</span><br>lessons</div>
+    </div>
+
+    <div class="paws"><span>🐾</span><span>🐾</span><span>🐾</span><span>🐾</span><span>🐾</span><span>🐾</span></div>
+  </section>
+
+  <!-- INFO TABLE (rowspan, colspan, links inside) -->
+  <section class="card sky" id="info">
+    <div class="table-wrap">
+      <table>
+        <caption>Internship at a glance 🐾</caption>
+
+        <thead>
+          <tr>
+            <th>Group</th>
+            <th>Detail</th>
+            <th>Information</th>
+          </tr>
+        </thead>
+
+        <tbody>
+          <!-- the "Internship" cell covers 4 rows (rowspan) -->
+          <tr>
+            <td class="group" rowspan="4">💼 Internship</td>
+            <td>Role</td>
+            <td>Marketing Intern</td>
+          </tr>
+          <tr>
+            <td>Place</td>
+            <td>
+              <a href="https://www.nmuc.edu.my/" target="_blank" rel="noopener">Netherlands Maritime University College (<abbr title="Netherlands Maritime University College">NMUC</abbr>)</a>,
+              Kuala Lumpur Campus
+            </td>
+          </tr>
+          <tr>
+            <td>When</td>
+            <td>July – September 2026</td>
+          </tr>
+          <tr>
+            <td>Duration</td>
+            <td>8 Weeks</td>
+          </tr>
+          <tr>
+            <td class="group">🔗 More</td>
+            <td>Links</td>
+            <td>
+              <a href="skills.html">See my skills</a> |
+              <a href="#activities">See what I did</a>
+            </td>
+          </tr>
+        </tbody>
+
+        <tfoot>
+          <tr>
+            <td colspan="3">One internship, many lessons 🐾</td>
+          </tr>
+        </tfoot>
+      </table>
+    </div>
+  </section>
+
+  <!-- WHAT I DID: ordered list -->
+  <section class="card" id="activities">
+    <h2>What I Did <sub>(12 activities)</sub></h2>
+
+    <ol class="steps">
+      <li><b>School Outreach</b> – Contacted schools to share information about <abbr title="Netherlands Maritime University College">NMUC</abbr> programmes.</li>
+      <li><b>Email Communication</b> – Prepared and sent official emails to schools.</li>
+      <li><b>Student Data Management</b> – Updated and managed school contact information using Microsoft Excel.</li>
+      <li><b>Poster Design</b> – Designed promotional posters for the September intake using Canva.</li>
+      <li><b>Social Media Management</b> – Prepared and uploaded promotional content on TikTok and Facebook.</li>
+      <li><b>TikTok Live Preparation</b> – Assisted with preparation and research for TikTok Live sessions.</li>
+      <li><b>Student Enquiry Handling</b> – Responded to enquiries about courses, fees and hostel facilities.</li>
+      <li><b>Registration Document Management</b> – Checked, arranged and sorted student registration documents.</li>
+      <li><b>Document Preparation</b> – Edited <abbr title="Memorandum of Understanding">MOU</abbr> certificates and official letter templates using Microsoft Word.</li>
+      <li><b>Recruitment Assistance</b> – Shortlisted candidates through Indeed and arranged interview information.</li>
+      <li><b>Student Registration Assistance</b> – Assisted with September intake registration and campus tours.</li>
+      <li><b>Education Event Participation</b> – Participated in the OGA event at <abbr title="Kuala Lumpur City Centre">KLCC</abbr> and assisted with promotional activities.</li>
+    </ol>
+  </section>
+
+  <!-- TOOLS: unordered list with paw marker + external links -->
+  <section class="card yel" id="tools">
+    <h2>Tools I Used 🧰</h2>
+
+    <ul class="paw">
+      <li><a href="https://www.canva.com" target="_blank" rel="noopener">Canva</a>: promotional posters</li>
+      <li><a href="https://www.microsoft.com/microsoft-365/excel" target="_blank" rel="noopener">Microsoft Excel</a>: school contact information</li>
+      <li><a href="https://www.microsoft.com/microsoft-365/word" target="_blank" rel="noopener">Microsoft Word</a>: certificates and letter templates</li>
+      <li><a href="https://www.tiktok.com" target="_blank" rel="noopener">TikTok</a> and <a href="https://www.facebook.com" target="_blank" rel="noopener">Facebook</a>: promotional content</li>
+      <li><a href="https://www.indeed.com" target="_blank" rel="noopener">Indeed</a>: shortlisting candidates</li>
+    </ul>
+  </section>
+
+  <!-- WHAT I LEARNED: table -->
+  <section class="card sky" id="learned">
+    <div class="table-wrap">
+      <table>
+        <caption>What I Learned 🌷 <sub>(8 lessons)</sub></caption>
+
+        <thead>
+          <tr>
+            <th>No.</th>
+            <th>Lesson</th>
+            <th>What it means</th>
+          </tr>
+        </thead>
+
+        <tbody>
+          <tr>
+            <td>🐾 1</td>
+            <td><b>Empathy</b></td>
+            <td>Understanding other people’s feelings and situations.</td>
+          </tr>
+          <tr>
+            <td>🐾 2</td>
+            <td><b>Real Working Environment</b></td>
+            <td>Experiencing how an actual workplace operates.</td>
+          </tr>
+          <tr>
+            <td>🐾 3</td>
+            <td><b>Communication Skills</b></td>
+            <td>Learning how to communicate with different people.</td>
+          </tr>
+          <tr>
+            <td>🐾 4</td>
+            <td><b>Teamwork</b></td>
+            <td>Cooperating and helping colleagues to complete tasks.</td>
+          </tr>
+          <tr>
+            <td>🐾 5</td>
+            <td><b>Problem-Solving</b></td>
+            <td>Learning how to handle unexpected situations and challenges.</td>
+          </tr>
+          <tr>
+            <td>🐾 6</td>
+            <td><b>Patience</b></td>
+            <td>Being patient when dealing with tasks and people.</td>
+          </tr>
+          <tr>
+            <td>🐾 7</td>
+            <td><b>Positive Attitude</b></td>
+            <td>Staying cheerful, smiling and being willing to accept instructions from supervisors.</td>
+          </tr>
+          <tr>
+            <td>🐾 8</td>
+            <td><b>Appreciating Money</b></td>
+            <td>Understanding the value of hard work and earning my own salary.</td>
+          </tr>
+        </tbody>
+
+        <tfoot>
+          <tr>
+            <td colspan="3">Every little step counts 🐾</td>
+          </tr>
+        </tfoot>
+      </table>
+    </div>
+
+    <p><a href="#top">⬆ Back to top</a></p>
+  </section>
+
+</main>
+
+<footer>
+  <p>🍒 This website is created and owned by <b>Syarima Dewi binti Masduki</b>, Diploma in Information Management, <abbr title="Universiti Teknologi MARA">UiTM</abbr>. Made for IMD318.</p>
+  
+  <p>Created: 2<sup>nd</sup> December 2026 | Last updated: 2<sup>nd</sup> December 2026 | Information collected: July – September 2026</p>
+  <p>Contact: <a href="mailto:syadewi6169@gmail.com">syadewi6169@gmail.com</a>  | <a href="sitemap.html">Site Map</a> | <a href="#top">Back to top ⬆</a></p>
+</footer>
+
+<script>
+// Count up animation for the 3 number boxes
+function countUp(id, target) {
+  var number = 0;
+  var box = document.getElementById(id);
+
+  var timer = setInterval(function () {
+    number++;
+    box.innerHTML = number;
+
+    if (number >= target) {
+      clearInterval(timer);
+    }
+  }, 120);
+}
+
+countUp("numWeeks", 8);
+countUp("numActivities", 12);
+countUp("numLessons", 8);
+
+// Text-only mode button (accessibility)
+function toggleText() {
+  document.body.classList.toggle("textonly");
+  var btn = document.getElementById("textBtn");
+
+  if (document.body.classList.contains("textonly")) {
+    btn.innerHTML = "🎨 Back to colourful mode";
+  } else {
+    btn.innerHTML = "♿ Text-only mode";
+  }
+}
+</script>
+
+</body>
+</html>

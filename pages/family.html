@@ -1,0 +1,581 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="author" content="Syarima Dewi binti Masduki">
+<title>Family | Dewi's Little World</title>
+
+<style>
+/* ===== DEWI'S LITTLE WORLD - CSS ===== */
+* {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+/* polka-dot background */
+body {
+  margin: 0;
+  font-family: 'Trebuchet MS', Arial, sans-serif;
+  line-height: 1.7;
+  color: #2b1b17;
+  background: #fff4e0 radial-gradient(rgba(230,57,70,.28) 18%, transparent 20%) 0 0 / 34px 34px;
+}
+
+a {
+  color: #e63946;
+  font-weight: 600;
+}
+
+/* candy-stripe header */
+header {
+  text-align: center;
+  padding: 34px 14px;
+  border-bottom: 4px solid #2b1b17;
+  background: repeating-linear-gradient(90deg, #e63946 0 30px, #fff4e0 30px 60px);
+}
+
+header h1 {
+  display: inline-block;
+  margin: 0;
+  padding: 8px 24px;
+  font-size: 2.4rem;
+  background: #ffd966;
+  border: 3px solid #2b1b17;
+  border-radius: 50px;
+  box-shadow: 5px 5px 0 #2b1b17;
+  transform: rotate(-2deg);
+}
+
+.tag {
+  display: inline-block;
+  margin-top: 14px;
+  padding: 2px 16px;
+  background: #fff;
+  border: 2px solid #2b1b17;
+  border-radius: 20px;
+  font-weight: 600;
+}
+
+/* navigation */
+nav {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 10px;
+  padding: 14px;
+  background: #2b1b17;
+}
+
+nav a {
+  padding: 6px 16px;
+  border-radius: 30px;
+  background: #fff4e0;
+  color: #2b1b17;
+  text-decoration: none;
+  font-size: 0.9rem;
+}
+
+nav a:hover,
+nav a.on {
+  background: #e63946;
+  color: #fff;
+}
+
+/* moving text */
+.ticker {
+  background: #ffd966;
+  border-top: 3px solid #2b1b17;
+  border-bottom: 3px solid #2b1b17;
+  overflow: hidden;
+  white-space: nowrap;
+  padding: 6px 0;
+  font-weight: 600;
+}
+
+.ticker span {
+  display: inline-block;
+  padding-left: 100%;
+  animation: tick 24s linear infinite;
+}
+
+@keyframes tick {
+  to {
+    transform: translateX(-100%);
+  }
+}
+
+main {
+  max-width: 1000px;
+  margin: auto;
+  padding: 6px 16px 40px;
+}
+
+/* sticker cards */
+.card {
+  background: #fff;
+  border: 3px solid #2b1b17;
+  border-radius: 20px;
+  box-shadow: 7px 7px 0 #2b1b17;
+  padding: 22px;
+  margin: 30px 0;
+}
+
+.card.sky {
+  background: #8ecae6;
+}
+
+.card.yel {
+  background: #ffd966;
+}
+
+h2 {
+  font-size: 1.9rem;
+  margin: 0 0 8px;
+}
+
+h3 {
+  margin: 10px 0 2px;
+}
+
+/* anchor links */
+ul.chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  padding: 0;
+  list-style: none;
+}
+
+ul.chips a {
+  display: block;
+  padding: 2px 14px;
+  border: 2px solid #2b1b17;
+  border-radius: 20px;
+  background: #ffd966;
+  text-decoration: none;
+  color: #2b1b17;
+}
+
+mark {
+  background: #ffd966;
+  padding: 0 4px;
+}
+
+.red {
+  color: #e63946;
+  font-weight: 600;
+}
+
+/* beating heart */
+.beat {
+  display: inline-block;
+  animation: beat 1s infinite;
+}
+
+@keyframes beat {
+  50% {
+    transform: scale(1.35);
+  }
+}
+
+/* list with heart marker */
+ul.love {
+  list-style: "\1F495  ";
+}
+
+ul.love li {
+  margin-bottom: 8px;
+}
+
+/* ===== 4 FAMILY BOXES (polaroid style) ===== */
+.members {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 30px 18px;
+  margin-top: 24px;
+}
+
+.polaroid {
+  position: relative;
+  padding: 12px 12px 16px;
+  text-align: center;
+  background: #fff;
+  border: 3px solid #2b1b17;
+  border-radius: 8px;
+  box-shadow: 5px 6px 0 rgba(43, 27, 23, 0.35);
+  transform: rotate(-2deg);
+  transition: 0.3s;
+  cursor: pointer;
+}
+
+.polaroid:nth-child(even) {
+  transform: rotate(2deg);
+}
+
+.polaroid:hover {
+  transform: rotate(0) scale(1.05);
+}
+
+/* little tape on top */
+.polaroid::before {
+  content: "";
+  position: absolute;
+  top: -13px;
+  left: 50%;
+  width: 60px;
+  height: 22px;
+  margin-left: -30px;
+  background: rgba(255, 217, 102, 0.8);
+  border: 1px dashed #9a8a80;
+  transform: rotate(-3deg);
+}
+
+/* the photo (small square) */
+.photo {
+  height: 150px;
+  overflow: hidden;
+  background: #ffd966;
+  border: 2px solid #2b1b17;
+}
+
+.photo img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.relation {
+  font-size: 0.85rem;
+  font-weight: bold;
+  color: #e63946;
+  letter-spacing: 1px;
+}
+
+.name {
+  margin: 0;
+  font-size: 1.15rem;
+  font-weight: bold;
+}
+
+.desc {
+  margin: 6px 0 0;
+  font-size: 0.85rem;
+  line-height: 1.5;
+}
+
+/* when you tap a family box it gets love */
+.polaroid.loved {
+  background: #ffe3ea;
+}
+
+.polaroid.loved::after {
+  content: "❤️";
+  position: absolute;
+  top: -16px;
+  right: -10px;
+  font-size: 1.8rem;
+}
+
+/* quote */
+blockquote {
+  margin: 0;
+  padding: 14px 18px;
+  background: #fff;
+  border-left: 8px solid #e63946;
+  border-radius: 12px;
+  font-size: 1.2rem;
+  font-style: italic;
+}
+
+/* buttons */
+.btn {
+  display: inline-block;
+  padding: 8px 20px;
+  background: #e63946;
+  color: #fff;
+  border: 3px solid #2b1b17;
+  border-radius: 40px;
+  box-shadow: 4px 4px 0 #2b1b17;
+  font-size: 1rem;
+  font-weight: bold;
+  cursor: pointer;
+}
+
+.access {
+  text-align: center;
+  padding: 14px 10px 0;
+}
+
+/* hearts floating up the screen */
+.hearts span {
+  position: fixed;
+  bottom: -40px;
+  font-size: 1.4rem;
+  opacity: 0.6;
+  pointer-events: none;
+  animation: rise 11s linear infinite;
+}
+
+.hearts span:nth-child(1) { left: 4%; }
+.hearts span:nth-child(2) { left: 18%; animation-delay: 3s; }
+.hearts span:nth-child(3) { left: 38%; animation-delay: 6s; }
+.hearts span:nth-child(4) { left: 62%; animation-delay: 2s; }
+.hearts span:nth-child(5) { left: 80%; animation-delay: 5s; }
+.hearts span:nth-child(6) { left: 94%; animation-delay: 8s; }
+
+@keyframes rise {
+  to {
+    bottom: 105%;
+    transform: translateX(30px) rotate(20deg);
+  }
+}
+
+footer {
+  background: #2b1b17;
+  color: #fff4e0;
+  text-align: center;
+  padding: 26px 14px;
+  border-top: 6px double #ffd966;
+  font-size: 0.9rem;
+}
+
+footer a {
+  color: #ffd966;
+}
+
+/* hidden "skip to content" link */
+.skip {
+  position: absolute;
+  left: -999px;
+}
+
+.skip:focus {
+  left: 8px;
+  top: 8px;
+  background: #fff;
+  padding: 6px;
+  z-index: 99;
+}
+
+/* TEXT-ONLY MODE (turned on by the button) */
+body.textonly {
+  background: #fff;
+  color: #000;
+  font-size: 1.15rem;
+}
+
+body.textonly header {
+  background: #fff;
+}
+
+body.textonly header h1,
+body.textonly .tag {
+  transform: none;
+  box-shadow: none;
+}
+
+body.textonly .ticker,
+body.textonly .hearts {
+  display: none;
+}
+
+body.textonly .card,
+body.textonly .card.sky,
+body.textonly .card.yel,
+body.textonly .polaroid {
+  background: #fff;
+  box-shadow: none;
+  border: 2px solid #000;
+  transform: none;
+}
+
+body.textonly .polaroid::before {
+  display: none;
+}
+
+/* tablet and phone screens */
+@media (max-width: 800px) {
+  .members {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+@media (max-width: 600px) {
+  main {
+    padding: 6px 10px 30px;
+  }
+
+  .card {
+    padding: 16px;
+  }
+
+  header h1 {
+    font-size: 1.7rem;
+  }
+}
+
+@media (max-width: 420px) {
+  .members {
+    grid-template-columns: 1fr;
+  }
+}
+</style>
+</head>
+
+<body id="top">
+<a class="skip" href="#main">Skip to content</a>
+
+<!-- hearts floating up the screen -->
+<div class="hearts">
+  <span>💗</span><span>🤍</span><span>💕</span><span>💗</span><span>🤍</span><span>💕</span>
+</div>
+
+<header>
+  <h1>🍒 Dewi's Little World</h1><br>
+  <span class="tag">My journey, my experiences, my story.</span>
+</header>
+
+<nav>
+  <a href="../index.html">Home</a>
+  <a href="biodata.html">Biodata</a>
+  <a href="education.html">Education</a>
+  <a href="experience.html">Experience</a>
+  <a href="skills.html">Skills</a>
+  <a href="achievements.html">Achievements</a>
+  <a href="favourites.html">Favourites</a>
+  <a href="hobby.html">Hobby</a>
+  <a href="family.html" class="on">Family</a>
+  <a href="gallery.html">Gallery</a>
+  <a href="contact.html">Contact</a>
+</nav>
+
+<div class="ticker"><span>✨ Welcome to my little corner of the internet ✨ stories, memories and dreams ✨</span></div>
+
+<!-- ACCESSIBILITY BUTTON: switches to a simple text-only look -->
+<div class="access">
+  <button class="btn" id="textBtn" type="button" onclick="toggleText()">♿ Text-only mode</button>
+</div>
+
+<main id="main">
+
+  <!-- TITLE CARD -->
+  <section class="card">
+    <h2>My Family <span class="beat">❤️</span></h2>
+
+    <!-- ANCHOR LINKS: they jump to the sections on this page -->
+    <ul class="chips">
+      <li><a href="#members">Meet my family</a></li>
+      <li><a href="#moments">Happy moments</a></li>
+    </ul>
+
+    <p>
+      My family is something I <b class="red">cannot live without</b>.
+      I am the youngest daughter in my family. My mother passed away during Ramadan in 2025. Now, I live with my father and sister. Although our family has changed, we continue to support and care for one another. My family will always be an important part of my life.
+    </p>
+
+    <!-- 4 FAMILY BOXES: tap a box to send love -->
+    <div id="members">
+      <p><small>Tap a photo to send love ❤️ | Love sent to <b id="loveCount">0</b> of 4</small></p>
+
+      <div class="members">
+
+        <!-- FAMILY MEMBER 1 -->
+        <div class="polaroid" onclick="sendLove(this)">
+          <div class="photo"><img src="../images/bapak.jpg" alt="Family member 1"></div>
+          <h3 class="relation">My Father</h3>
+          <p class="name">Masduki Bin Markom</p>
+          <p class="desc">My father is an important figure in my life. I do love him so much and cannot live without him. I am grateful for his love and care. Please live longer Bapak. Adik love you so much!</p>
+        </div>
+
+        <!-- FAMILY MEMBER 2 -->
+        <div class="polaroid" onclick="sendLove(this)">
+          <div class="photo"><img src="../images/umsiee.jpg" alt="Family member 2"></div>
+          <h3 class="relation">My Mum</h3>
+          <p class="name">Kanariah Binti Sukidjo</p>
+          <p class="desc">Although she is no longer with us, her love and memories will always stay in my heart. I love you so much Umi, I hope we can reunite again in Jannah. I will always love you and missing you. I can cry typing whole notes while remembering you I hope you know that im good here together with Kakak & Bapak. Please accompany us whenever our times coming to see you soon</p>
+        </div>
+
+        <!-- FAMILY MEMBER 3 -->
+        <div class="polaroid" onclick="sendLove(this)">
+          <div class="photo"><img src="../images/kakak.jpg" alt="Family member 3"></div>
+          <h3 class="relation">My Sister</h3>
+          <p class="name">Maslia Dewi</p>
+          <p class="desc">There's so much to say and thanks her. I cant imagine my life without her. She's the greatest woman alive. To my sis,thank you for looking us and taking care of us, please live for your own life and do something that makes you happy. I hope this world be gentle to you and most important thing I hope your salary will be bigger and you can buy me whatever I ask you</p>
+        </div>
+
+        <!-- FAMILY MEMBER 4 -->
+        <div class="polaroid" onclick="sendLove(this)">
+          <div class="photo"><img src="../images/imut.jpg" alt="Family member 4"></div>
+          <h3 class="relation">Me</h3>
+          <p class="name">Syarima Dewi</p>
+          <p class="desc">Personally I dont know what to say about myself but I hope I can be someone that my family proud of and I will be able to repay everything they've done to me. Aamin InshaAllah pray for my rizq ya. Love xx</p>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- QUOTE -->
+  <section class="card yel">
+    <blockquote>
+      “My family is something I cannot live without.”
+      <br>— <b>Dewi</b>
+    </blockquote>
+  </section>
+
+  <!-- HAPPY MOMENTS: unordered list with heart marker -->
+  <section class="card sky" id="moments">
+    <h2>Happy Moments 💕</h2>
+    <p>My favourite days are those spent with my <mark>favourite people</mark>.</p>
+
+    <ul class="love">
+      <li>Spending my free time with my family and friends</li>
+      <li>Trying different kinds of food</li>
+      <li>Exploring new places and making memories</li>
+    </ul>
+
+    <p>
+      More memories are in my <a href="gallery.html">Gallery</a>.
+      Want to know more about me? Read my <a href="biodata.html">Biodata</a>.
+    </p>
+
+    <p><a href="#top">⬆ Back to top</a></p>
+  </section>
+
+</main>
+
+<footer>
+  <p>🍒 This website is created and owned by <b>Syarima Dewi binti Masduki</b>, Diploma in Information Management, <abbr title="Universiti Teknologi MARA">UiTM</abbr>. Made for IMD318.</p>
+
+  <p>Created: 2<sup>nd</sup> December 2026 | Last updated: 2<sup>nd</sup> December 2026</p>
+  <p>Contact: <a href="mailto:syadewi6169@gmail.com">syadewi6169@gmail.com</a> | <a href="sitemap.html">Site Map</a> | <a href="#top">Back to top ⬆</a></p>
+</footer>
+
+<script>
+// Tap a family box to send love (a heart appears on it)
+function sendLove(box) {
+  box.classList.toggle("loved");
+  var total = document.querySelectorAll(".loved").length;
+  document.getElementById("loveCount").innerHTML = total;
+}
+
+// Text-only mode button (accessibility)
+function toggleText() {
+  document.body.classList.toggle("textonly");
+  var btn = document.getElementById("textBtn");
+
+  if (document.body.classList.contains("textonly")) {
+    btn.innerHTML = "🎨 Back to colourful mode";
+  } else {
+    btn.innerHTML = "♿ Text-only mode";
+  }
+}
+</script>
+
+</body>
+</html>
